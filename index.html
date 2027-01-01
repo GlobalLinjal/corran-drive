@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corran Drive</title>
+<meta name="description" content="A free open-world driving game for Windows. Coast roads, mountain passes, weather, traffic, crashes and multiplayer.">
+<meta property="og:title" content="Corran Drive">
+<meta property="og:description" content="A free open-world driving game for Windows.">
+<meta property="og:image" content="https://GlobalLinjal.github.io/corran-drive/img/coast.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314291f'/%3E%3Cpath d='M9 28 14 5h4l5 23z' fill='%23fff'/%3E%3Cpath d='M16 8v4m0 4v4m0 3v4' stroke='%23f26a2e' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--pine:#14291f;--moss:#2c4a39;--ink:#17211c;--soft:#53615a;--line:#d5dbd7;--go:#f26a2e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:600;text-wrap:balance}
+h3{font-size:21px;line-height:1.2;font-weight:600}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.btn{display:inline-block;background:var(--go);color:#1d0d04;font-weight:600;font-size:20px;text-decoration:none;padding:15px 28px;border-radius:8px}
+.btn:hover{background:#ff8149}
+.hero{position:relative;min-height:min(92vh,860px);display:flex;flex-direction:column;background:var(--pine);color:#fff}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(10 22 16/.84),rgb(10 22 16/.52) 36%,transparent 66%)}
+.hero>*:not(picture){position:relative;z-index:1}
+nav{display:flex;flex-wrap:wrap;gap:4px 26px;padding:18px max(5vw,16px)}
+nav a{text-decoration:none;padding-block:10px}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.pitch{margin-block:auto;padding:24px max(5vw,16px) 56px}
+.pitch h1{font-size:clamp(44px,7vw,84px);line-height:1;font-weight:600}
+.pitch p{max-width:21em;font-size:20px;margin-block:18px 28px}
+.pitch small{display:block;margin-top:14px;font-size:15px}
+.cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px;margin-top:36px}
+.cars img{width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:6px}
+.cars h3{margin-top:14px}
+.cars p{color:var(--soft)}
+.cars b{color:var(--ink);font-weight:600}
+.dark{background:var(--pine);color:#fff}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:36px}
+.pics img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.pics figcaption{padding-top:10px;color:#d3ded7}
+.pics strong{display:block;color:#fff;font-size:20px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,96px)}
+.keys{margin-top:26px;border-top:1px solid var(--line)}
+.keys div{display:grid;grid-template-columns:9em minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line)}
+.keys dt{font-weight:600}
+ol{margin-top:26px;padding-left:1.3em}
+li{padding-left:6px;margin-bottom:14px}
+.get{background:var(--moss);color:#fff}
+.get .in{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+.get p{margin-top:10px;max-width:38em}
+code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+footer{font-size:15px;color:var(--soft)}
+footer p{max-width:78ch;margin-top:10px}
+@media(max-width:860px){.cars{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cars,.pics{grid-template-columns:minmax(0,1fr)}.hero::after{background:linear-gradient(rgb(10 22 16/.8),rgb(10 22 16/.5) 55%,transparent 80%)}.pitch{margin-block:0 auto}.hero{min-height:92vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <picture><source media="(max-width:600px)" srcset="img/hero-small.jpg"><img src="img/hero.jpg" alt="An orange Strix driving through pine forest towards snowy mountains" fetchpriority="high"></picture>
+  <nav aria-label="Page"><a href="#cars">Cars</a><a href="#world">World</a><a href="#controls">Controls</a><a href="#install">Install</a></nav>
+  <div class="pitch">
+    <h1>Corran Drive</h1>
+    <p>A free open-world driving game for Windows. Take the coast road, climb the mountain pass, or hold the boost down the expressway.</p>
+    <a class="btn" href="https://github.com/GlobalLinjal/corran-drive/releases/latest/download/Corran-Drive-Windows.zip">Download for Windows</a>
+    <small>473 MB zip file. Nothing to install.</small>
+  </div>
+</header>
+<main>
+<section class="band" id="cars"><div class="in">
+  <h2>Six cars that drive differently</h2>
+  <div class="cars">
+    <article><img src="img/vireo.jpg" alt="Halden Vireo" loading="lazy"><h3>Halden Vireo</h3><p>Concept supercar</p><p><b>3.2 s</b> to 100 km/h, <b>349 km/h</b></p></article>
+    <article><img src="img/strix.jpg" alt="Halden Strix" loading="lazy"><h3>Halden Strix</h3><p>V12 supercar, all-wheel drive</p><p><b>2.8 s</b> to 100 km/h, <b>349 km/h</b></p></article>
+    <article><img src="img/kite.jpg" alt="Marlow Kite" loading="lazy"><h3>Marlow Kite</h3><p>Rear-drive sports coupe</p><p><b>4.5 s</b> to 100 km/h, <b>328 km/h</b></p></article>
+    <article><img src="img/pico.jpg" alt="Tarn Pico RS" loading="lazy"><h3>Tarn Pico RS</h3><p>Hot hatchback</p><p><b>5.9 s</b> to 100 km/h, <b>280 km/h</b></p></article>
+    <article><img src="img/sola.jpg" alt="Tarn Sola" loading="lazy"><h3>Tarn Sola</h3><p>Family saloon</p><p><b>6.8 s</b> to 100 km/h, <b>261 km/h</b></p></article>
+    <article><img src="img/fjell.jpg" alt="Orrin Fjell" loading="lazy"><h3>Orrin Fjell</h3><p>All-wheel-drive SUV</p><p><b>5.0 s</b> to 100 km/h, <b>283 km/h</b></p></article>
+  </div>
+</div></section>
+<section class="band dark" id="world"><div class="in">
+  <h2>An 8 by 8 km map, in any weather</h2>
+  <div class="pics">
+    <figure><img src="img/coast.jpg" alt="A red Vireo on a country road by the coast" loading="lazy"><figcaption><strong>Coast, forest and mountains</strong>Villages, tunnels, bridges, lakes and a waterfall, with traffic on the roads.</figcaption></figure>
+    <figure><img src="img/rain.jpg" alt="View from the driver's seat in heavy rain at night" loading="lazy"><figcaption><strong>Rain, storms and night</strong>Set the time and weather yourself. Wet roads have less grip.</figcaption></figure>
+    <figure><img src="img/snow.jpg" alt="A white SUV on a snow-covered pass" loading="lazy"><figcaption><strong>Snow on the pass</strong>Fit winter tyres in the garage, or slide.</figcaption></figure>
+    <figure><img src="img/crash.jpg" alt="A Strix with a crumpled front after a crash" loading="lazy"><figcaption><strong>Crashes that leave a mark</strong>Metal dents, glass breaks and wheels come off. One key repairs it all.</figcaption></figure>
+  </div>
+</div></section>
+<section class="band" id="controls"><div class="in two">
+  <div><h2>Controls</h2>
+    <dl class="keys"><div><dt>W A S D</dt><dd>Drive, brake and reverse</dd></div><div><dt>Space</dt><dd>Handbrake, to start a drift</dd></div><div><dt>Ctrl</dt><dd>Boost, up to 531 km/h</dd></div><div><dt>C</dt><dd>Change camera</dd></div><div><dt>M</dt><dd>World map</dd></div><div><dt>P</dt><dd>Photo mode</dd></div><div><dt>X</dt><dd>Repair the car</dd></div><div><dt>R</dt><dd>Back onto the road</dd></div><div><dt>T</dt><dd>Automatic or manual gearbox</dd></div><div><dt>Esc</dt><dd>Menu, garage and settings</dd></div></dl>
+  </div>
+  <div id="install"><h2>Install</h2>
+    <ol><li>Download the zip file and unzip it.</li><li>Open <b>Corran Drive.exe</b>.</li><li>Windows may warn about an unknown publisher, because the game is not signed. Choose <b>More info</b>, then <b>Run anyway</b>, if you trust where you got it.</li></ol>
+    <h3 style="margin-top:34px">What you need</h3>
+    <p style="margin-top:8px">64-bit Windows and a graphics card that supports Vulkan. It was tested on an RTX 4060 with 16 GB of memory. On a slower card, start with the Low setting.</p>
+    <h3 style="margin-top:28px">Playing with friends</h3>
+    <p style="margin-top:8px">Up to 8 people can drive together. Everyone needs the same version. To play over the internet, the host must forward UDP port 28960 on their router.</p>
+  </div>
+</div></section>
+<section class="band get"><div class="in">
+  <div><h2>Ready to drive?</h2><p>To check your download, its SHA-256 is <code id="sha">7b313b4b288ee7c6f5aebd49aa24006a4b150014128852b4a95ae05d210ad273</code></p></div>
+  <a class="btn" href="https://github.com/GlobalLinjal/corran-drive/releases/latest/download/Corran-Drive-Windows.zip">Download for Windows</a>
+</div></section>
+</main>
+<footer class="band"><div class="in">
+  <h3>Credits</h3>
+  <p>The Halden Vireo is based on <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Logos were removed, parts separated and materials replaced.</p>
+  <p>Textures and rock scans from <a href="https://polyhaven.com">Poly Haven</a>, CC0. Built with <a href="https://godotengine.org">Godot Engine</a> and Jolt Physics, both under the MIT licence. Car names and places are invented.</p>
+</div></footer>
+</body>
+</html>
